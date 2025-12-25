@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Task Manager{% endblock %}</title>
+    
+    <!-- Link to our custom CSS file -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <!-- Additional CSS can be added by child templates -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo/Brand -->
+            <div class="navbar-brand">
+                <a href="{% url 'task-list' %}" class="brand-link">
+                    📝 Task Manager
+                </a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="navbar-menu">
+                <a href="{% url 'task-list' %}" class="nav-link">
+                    Home
+                </a>
+                <a href="{% url 'task-create' %}" class="nav-link btn-primary">
+                    + New Task
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Title (optional, can be overridden by child templates) -->
+            {% block page_header %}{% endblock %}
+            
+            <!-- Django Messages (for success/error notifications) -->
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <!-- Main content block - child templates will fill this -->
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Task Manager | Built with Django & ❤️</p>
+            <p class="footer-note">A simple CRUD application for managing tasks</p>
+        </div>
+    </footer>
+    
+    <!-- Additional JavaScript can be added by child templates -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

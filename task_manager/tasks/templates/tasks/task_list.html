@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Task List - Task Manager{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h1>My Tasks</h1>
+    <p class="subtitle">Manage your tasks efficiently</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Task Statistics -->
+<div class="stats-container">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_tasks }}</div>
+        <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat-card stat-pending">
+        <div class="stat-number">{{ pending_tasks }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card stat-progress">
+        <div class="stat-number">{{ in_progress_tasks }}</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card stat-completed">
+        <div class="stat-number">{{ completed_tasks }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+</div>
+
+<!-- Task List -->
+{% if tasks %}
+<div class="task-grid">
+    {% for task in tasks %}
+    <div class="task-card">
+        <!-- Task Header -->
+        <div class="task-header">
+            <h3 class="task-title">
+                <a href="{% url 'task-detail' task.pk %}">{{ task.title }}</a>
+            </h3>
+            <div class="task-badges">
+                <!-- Status Badge -->
+                <span class="badge {{ task.get_status_display_class }}">
+                    {{ task.get_status_display }}
+                </span>
+                <!-- Priority Badge -->
+                <span class="badge {{ task.get_priority_display_class }}">
+                    {{ task.get_priority_display }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Task Description (truncated) -->
+        {% if task.description %}
+        <div class="task-description">
+            {{ task.description|truncatewords:20 }}
+        </div>
+        {% else %}
+        <div class="task-description text-muted">
+            No description provided
+        </div>
+        {% endif %}
+
+        <!-- Task Meta Information -->
+        <div class="task-meta">
+            {% if task.due_date %}
+            <div class="meta-item">
+                <span class="meta-label">📅 Due:</span>
+                <span class="meta-value">{{ task.due_date|date:"M d, Y" }}</span>
+            </div>
+            {% else %}
+            <div class="meta-item">
+                <span class="meta-label">📅 Due:</span>
+                <span class="meta-value text-muted">No due date</span>
+            </div>
+            {% endif %}
+
+            <div class="meta-item">
+                <span class="meta-label">🕒 Created:</span>
+                <span class="meta-value">{{ task.created_at|date:"M d, Y" }}</span>
+            </div>
+        </div>
+
+        <!-- Task Actions -->
+        <div class="task-actions">
+            <a href="{% url 'task-detail' task.pk %}" class="btn btn-secondary btn-sm">
+                View
+            </a>
+            <a href="{% url 'task-update' task.pk %}" class="btn btn-info btn-sm">
+                Edit
+            </a>
+            <a href="{% url 'task-delete' task.pk %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination (if enabled) -->
+{% if is_paginated %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page=1" class="btn btn-secondary">First</a>
+    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+    {% endif %}
+
+    <span class="page-info">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<!-- Empty State - No tasks found -->
+<div class="empty-state">
+    <div class="empty-icon">📋</div>
+    <h2>No Tasks Yet</h2>
+    <p>You haven't created any tasks yet. Start by creating your first task!</p>
+    <a href="{% url 'task-create' %}" class="btn btn-primary btn-lg">
+        Create Your First Task
+    </a>
+</div>
+{% endif %}
+{% endblock %}

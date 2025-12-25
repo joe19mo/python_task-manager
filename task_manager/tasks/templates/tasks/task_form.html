@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ form_title }} - Task Manager{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h1>{{ form_title }}</h1>
+    <div class="header-actions">
+        <a href="{% url 'task-list' %}" class="btn btn-secondary">← Cancel</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <!-- Form Instructions -->
+        <div class="form-instructions">
+            <p>Fill in the details below to {% if object %}update{% else %}create{% endif %} your task.</p>
+        </div>
+
+        <!-- Task Form -->
+        <form method="post" class="task-form">
+            {% csrf_token %}
+
+            <!-- Display form errors if any -->
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <!-- Form Fields -->
+            <div class="form-fields">
+                <!-- Title Field -->
+                <div class="form-group {% if form.title.errors %}has-error{% endif %}">
+                    <label for="{{ form.title.id_for_label }}" class="form-label">
+                        {{ form.title.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.title }}
+                    {% if form.title.help_text %}
+                    <small class="form-help">{{ form.title.help_text }}</small>
+                    {% endif %}
+                    {% if form.title.errors %}
+                    <div class="form-error">
+                        {{ form.title.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Description Field -->
+                <div class="form-group {% if form.description.errors %}has-error{% endif %}">
+                    <label for="{{ form.description.id_for_label }}" class="form-label">
+                        {{ form.description.label }}
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.help_text %}
+                    <small class="form-help">{{ form.description.help_text }}</small>
+                    {% endif %}
+                    {% if form.description.errors %}
+                    <div class="form-error">
+                        {{ form.description.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Status and Priority Fields (Side by Side) -->
+                <div class="form-row">
+                    <!-- Status Field -->
+                    <div class="form-group {% if form.status.errors %}has-error{% endif %}">
+                        <label for="{{ form.status.id_for_label }}" class="form-label">
+                            {{ form.status.label }}
+                            <span class="required">*</span>
+                        </label>
+                        {{ form.status }}
+                        {% if form.status.help_text %}
+                        <small class="form-help">{{ form.status.help_text }}</small>
+                        {% endif %}
+                        {% if form.status.errors %}
+                        <div class="form-error">
+                            {{ form.status.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Priority Field -->
+                    <div class="form-group {% if form.priority.errors %}has-error{% endif %}">
+                        <label for="{{ form.priority.id_for_label }}" class="form-label">
+                            {{ form.priority.label }}
+                            <span class="required">*</span>
+                        </label>
+                        {{ form.priority }}
+                        {% if form.priority.help_text %}
+                        <small class="form-help">{{ form.priority.help_text }}</small>
+                        {% endif %}
+                        {% if form.priority.errors %}
+                        <div class="form-error">
+                            {{ form.priority.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Due Date Field -->
+                <div class="form-group {% if form.due_date.errors %}has-error{% endif %}">
+                    <label for="{{ form.due_date.id_for_label }}" class="form-label">
+                        {{ form.due_date.label }}
+                    </label>
+                    {{ form.due_date }}
+                    {% if form.due_date.help_text %}
+                    <small class="form-help">{{ form.due_date.help_text }}</small>
+                    {% endif %}
+                    {% if form.due_date.errors %}
+                    <div class="form-error">
+                        {{ form.due_date.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    {{ button_text }}
+                </button>
+                <a href="{% url 'task-list' %}" class="btn btn-secondary btn-lg">
+                    Cancel
+                </a>
+            </div>
+
+            <!-- Required Fields Note -->
+            <div class="form-note">
+                <small><span class="required">*</span> Required fields</small>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

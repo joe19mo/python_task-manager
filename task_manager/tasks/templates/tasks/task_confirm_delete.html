@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Task - Task Manager{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h1>Delete Task</h1>
+    <div class="header-actions">
+        <a href="{% url 'task-detail' task.pk %}" class="btn btn-secondary">← Cancel</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-card">
+        <!-- Warning Icon -->
+        <div class="delete-icon">⚠️</div>
+
+        <!-- Confirmation Message -->
+        <h2 class="delete-title">Are you sure?</h2>
+        <p class="delete-message">
+            You are about to delete the following task:
+        </p>
+
+        <!-- Task Information -->
+        <div class="delete-task-info">
+            <h3 class="task-title-preview">{{ task.title }}</h3>
+            {% if task.description %}
+            <p class="task-description-preview">{{ task.description|truncatewords:30 }}</p>
+            {% endif %}
+            <div class="task-meta-preview">
+                <span class="badge {{ task.get_status_display_class }}">
+                    {{ task.get_status_display }}
+                </span>
+                <span class="badge {{ task.get_priority_display_class }}">
+                    {{ task.get_priority_display }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Warning Message -->
+        <div class="delete-warning">
+            <p><strong>Warning:</strong> This action cannot be undone. The task will be permanently deleted.</p>
+        </div>
+
+        <!-- Confirmation Form -->
+        <form method="post" class="delete-form">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+                <button type="submit" class="btn btn-danger btn-lg">
+                    🗑️ Yes, Delete Task
+                </button>
+                <a href="{% url 'task-detail' task.pk %}" class="btn btn-secondary btn-lg">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+        <!-- Alternative Action -->
+        <div class="delete-alternative">
+            <p class="text-muted">
+                Changed your mind?
+                <a href="{% url 'task-update' task.pk %}">Edit this task instead</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

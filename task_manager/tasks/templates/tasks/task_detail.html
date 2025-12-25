@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }} - Task Manager{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h1>Task Details</h1>
+    <div class="header-actions">
+        <a href="{% url 'task-list' %}" class="btn btn-secondary">← Back to List</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="task-detail-container">
+    <!-- Task Detail Card -->
+    <div class="detail-card">
+        <!-- Task Title -->
+        <div class="detail-header">
+            <h2 class="detail-title">{{ task.title }}</h2>
+            <div class="detail-badges">
+                <span class="badge {{ task.get_status_display_class }}">
+                    {{ task.get_status_display }}
+                </span>
+                <span class="badge {{ task.get_priority_display_class }}">
+                    {{ task.get_priority_display }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Task Description -->
+        <div class="detail-section">
+            <h3 class="section-title">Description</h3>
+            {% if task.description %}
+            <p class="detail-description">{{ task.description|linebreaks }}</p>
+            {% else %}
+            <p class="text-muted">No description provided for this task.</p>
+            {% endif %}
+        </div>
+
+        <!-- Task Information -->
+        <div class="detail-section">
+            <h3 class="section-title">Task Information</h3>
+            <div class="info-grid">
+                <!-- Status -->
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value">
+                        <span class="badge {{ task.get_status_display_class }}">
+                            {{ task.get_status_display }}
+                        </span>
+                    </span>
+                </div>
+
+                <!-- Priority -->
+                <div class="info-item">
+                    <span class="info-label">Priority:</span>
+                    <span class="info-value">
+                        <span class="badge {{ task.get_priority_display_class }}">
+                            {{ task.get_priority_display }}
+                        </span>
+                    </span>
+                </div>
+
+                <!-- Due Date -->
+                <div class="info-item">
+                    <span class="info-label">Due Date:</span>
+                    <span class="info-value">
+                        {% if task.due_date %}
+                        {{ task.due_date|date:"F d, Y" }}
+                        {% else %}
+                        <span class="text-muted">No due date set</span>
+                        {% endif %}
+                    </span>
+                </div>
+
+                <!-- Created At -->
+                <div class="info-item">
+                    <span class="info-label">Created:</span>
+                    <span class="info-value">{{ task.created_at|date:"F d, Y - g:i A" }}</span>
+                </div>
+
+                <!-- Updated At -->
+                <div class="info-item">
+                    <span class="info-label">Last Updated:</span>
+                    <span class="info-value">{{ task.updated_at|date:"F d, Y - g:i A" }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="detail-actions">
+            <a href="{% url 'task-update' task.pk %}" class="btn btn-primary">
+                ✏️ Edit Task
+            </a>
+            <a href="{% url 'task-delete' task.pk %}" class="btn btn-danger">
+                🗑️ Delete Task
+            </a>
+            <a href="{% url 'task-list' %}" class="btn btn-secondary">
+                ← Back to List
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
